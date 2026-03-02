@@ -1,0 +1,212 @@
+.navbar {
+    position: fixed;
+    top: 38px;
+    /* emergency bar height */
+    left: 0;
+    right: 0;
+    z-index: 999;
+    transition: background var(--transition-base), box-shadow var(--transition-base);
+}
+
+.navbar--transparent {
+    background: transparent;
+}
+
+.navbar--solid {
+    background: color-mix(in srgb, var(--bg-primary) 96%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border-subtle);
+}
+
+.navbar--scrolled {
+    top: 0;
+}
+
+.navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    height: var(--nav-height);
+}
+
+/* Logo */
+.navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+}
+
+.navbar__logo-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.navbar__logo-text {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    transition: color var(--transition-fast);
+}
+
+.navbar--transparent .navbar__logo-text {
+    color: var(--color-ivory);
+}
+
+/* Links */
+.navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.navbar__link {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-decoration: none;
+    position: relative;
+    transition: color var(--transition-fast);
+    padding-bottom: 2px;
+}
+
+.navbar--transparent .navbar__link {
+    color: rgba(244, 241, 234, 0.85);
+}
+
+.navbar__link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--color-gold);
+    transition: width var(--transition-base);
+}
+
+.navbar__link:hover::after,
+.navbar__link--active::after {
+    width: 100%;
+}
+
+.navbar__link:hover {
+    color: var(--text-primary);
+}
+
+.navbar--transparent .navbar__link:hover {
+    color: var(--color-gold);
+}
+
+.navbar__link--active {
+    color: var(--color-gold) !important;
+}
+
+/* CTA */
+.navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar__cta {
+    padding: 0.65rem 1.5rem;
+    background: var(--color-gold);
+    color: var(--color-charcoal);
+    /* Keep CTA text dark for contrast on gold */
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-base);
+}
+
+.navbar__cta:hover {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+/* Mobile Toggle */
+.navbar__mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-primary);
+    padding: 0.25rem;
+}
+
+.navbar--transparent .navbar__mobile-toggle {
+    color: var(--color-ivory);
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        top: 0;
+        /* Align with top on mobile always */
+    }
+
+    .navbar__inner {
+        height: var(--nav-height);
+    }
+
+    .navbar__links {
+        display: none;
+    }
+
+    .navbar__mobile-toggle {
+        display: flex;
+    }
+
+    .navbar__cta {
+        display: none;
+    }
+
+    .navbar__mobile {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--bg-primary);
+        z-index: 998;
+        display: flex;
+        flex-direction: column;
+        padding: 2rem var(--spacing-md);
+        overflow-y: auto;
+    }
+
+    .navbar__mobile-link {
+        font-size: 1.1rem;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar__mobile-cta {
+        margin-top: 2rem;
+        padding: 1.25rem;
+        font-size: 0.9rem;
+    }
+}
